@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>CSRF Laboratuvarı</title>
+</head>
+<body>
+    <h2>Harici test sayfası</h2>
+    <form action="http://172.16.107.45:9005/csrf/" method="POST">
+        <input type="hidden" name="test" value="harici_istek">
+        <button type="submit">Laboratuvar isteğini gönder</button>
+    </form>
+</body>
+</html>
