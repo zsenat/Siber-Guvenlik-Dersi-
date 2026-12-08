@@ -1,0 +1,118 @@
+
+
+DENEY 1 — WIRESHARK İLE PAKET YAKALAMA
+
+- Wireshark programını açtım.
+- Aktif olarak kullandığım ağ arayüzünü seçtim.
+- Paket yakalama işlemini başlattım.
+- Normal internet kullanımım sırasında oluşan ağ trafiğini gözlemledim.
+- Yakalama işlemini durdurdum.
+- Kaydettiğim trafik dosyasını trafik.pcapng adıyla sakladım.
+- Wireshark üzerinde yakalanan toplam paket sayısını kontrol ettim.
+- Paket listesinde görünen protokolleri inceledim.
+- Gözlemlediğim üç protokolü not aldım.
+
+DENEY 2 — PCAP DOSYASININ MINI SIEM İLE ANALİZİ
+
+- Mini SIEM programını çalıştırdım.
+- Daha önce kaydettiğim trafik.pcapng dosyasını analiz için programa verdim.
+- Programın paketleri TShark aracılığıyla okumasını sağladım.
+- Analiz işleminin tamamlanmasını bekledim.
+- Programın ekrana yazdırdığı toplam paket sayısını kontrol ettim.
+- Oluşan alarm sayısını inceledim.
+- Bilinen ARP IP sayısını kaydettim.
+- Alarm oluştuysa alarm türünü, zamanını ve kaynak bilgisini inceledim.
+- Oluşan alarm kayıtlarını siem_alerts.log dosyası üzerinden kontrol ettim.
+- Elde ettiğim sonuçları not aldım.
+
+DENEY 3 — CANLI TRAFİK ANALİZİ
+
+- TShark üzerinden kullanılabilir ağ arayüzlerini listeledim.
+- Kullandığım Wi-Fi veya Ethernet arayüzünü belirledim.
+- Mini SIEM programını canlı analiz modunda başlattım.
+- Program çalışırken normal ağ trafiğini gözlemledim.
+- Ekrana gelen paket ve alarm bilgilerini takip ettim.
+- Analizi tamamlamak için programı durdurdum.
+- Canlı analiz sırasında elde ettiğim bulguları kaydettim.
+- Canlı analiz ile PCAP analizinin farklı çalışma biçimlerini karşılaştırdım.
+
+DENEY 4 — ALARMLARIN WIRESHARK İLE DOĞRULANMASI
+
+- trafik.pcapng dosyasını Wireshark ile açtım.
+- Paketleri incelemek için Display Filter alanını kullandım.
+- ARP paketlerini görüntülemek için arp filtresini uyguladım.
+- ICMP paketlerini incelemek için icmp filtresini uyguladım.
+- TCP SYN paketlerini incelemek için tcp.flags.syn == 1 && tcp.flags.ack == 0 filtresini kullandım.
+- DNS sorgularını görüntülemek için dns.flags.response == 0 filtresini uyguladım.
+- HTTP isteklerini incelemek için http.request filtresini kullandım.
+- TCP RST paketlerini incelemek için tcp.flags.reset == 1 filtresini uyguladım.
+- Filtre sonuçlarında görünen paketleri tek tek inceledim.
+- İlgili paketlerin kaynak ve hedef bilgilerini kontrol ettim.
+- Paket numarası ve zaman bilgilerini kaydettim.
+- Mini SIEM tarafından oluşturulan alarmı ilgili paketlerle karşılaştırdım.
+- Alarmı destekleyen bulguları ve olası normal trafik açıklamalarını değerlendirdim.
+
+DENEY 5 — SLIDING TIME WINDOW VE EŞİK DEĞERLERİ
+
+- Mini SIEM kodunda kullanılan zaman penceresini ve alarm eşiklerini inceledim.
+- İlk analizi varsayılan eşik değerleriyle gerçekleştirdim.
+- Analiz sonucundaki paket ve alarm sayılarını kaydettim.
+- Kodun bir kopyasını oluşturarak eşik değerlerini 3 olarak değiştirdim.
+- Aynı PCAP dosyasını düşük eşik değerleriyle yeniden analiz ettim.
+- Oluşan alarm sayısını kaydettim.
+- Daha sonra eşik değerlerini 100 olarak değiştirdim.
+- Aynı PCAP dosyasını yüksek eşik değerleriyle tekrar analiz ettim.
+- Paket ve alarm sayılarını yeniden kaydettim.
+- Üç analiz sonucunu karşılaştırdım.
+- Eşik değerinin düşürülmesinin yanlış pozitif alarm olasılığını artırabileceğini değerlendirdim.
+- Eşik değerinin yükseltilmesinin bazı şüpheli olayların tespit edilememesine neden olabileceğini değerlendirdim.
+- Deney sonunda eşik değerlerini varsayılan hâline geri getirdim.
+
+
+DENEY 6 — SOC ANALİSTİ VAKA RAPORU
+
+- Önceki deneylerde elde ettiğim alarm kayıtlarını inceledim.
+- Değerlendirmek için bir alarm veya normal trafik gözlemi seçtim.
+- Seçtiğim alarmın zaman bilgisini kontrol ettim.
+- Kaynak ve hedef bilgilerini inceledim.
+- Alarmın ilgili olduğu protokolü belirledim.
+- Wireshark üzerinden alarm ile ilişkili paketleri buldum.
+- İlgili paketin numarasını ve zamanını kaydettim.
+- Paket içeriğini ve başlık alanlarını inceledim.
+- Alarmı destekleyen bulguları belirledim.
+- Gözlemlediğim durumun normal bir ağ davranışından kaynaklanma ihtimalini değerlendirdim.
+- Olayın risk seviyesini belirledim.
+- Olay için uygun bir müdahale önerisi hazırladım.
+- Elde ettiğim bulguları SOC analisti vaka raporuna aktardım.
+
+DEĞERLENDİRME SORULARI
+
+1. Wireshark ile Mini SIEM arasındaki fark nedir?
+   Wireshark paketleri yakalayıp ayrıntılı incelememi sağlar. Mini SIEM ise paketleri belirlediğim kurallara göre analiz ederek alarm üretir.
+
+2. TShark ne işe yarar?
+   Wireshark'ın komut satırı aracıdır. Paketleri yakalamak ve analiz etmek için kullanılır.
+
+3. Sliding Time Window neden kullanılır?
+   Belirli bir zaman aralığındaki paket veya olay yoğunluğunu değerlendirmek için kullanılır.
+
+4. SYN ve ACK bayraklarının anlamı nedir?
+   SYN, TCP bağlantısını başlatmak için kullanılır. ACK ise alınan verinin veya bağlantı adımının onaylandığını belirtir.
+
+5. ARP eşleşme değişimi kesin saldırı kanıtı mıdır?
+   Hayır. DHCP işlemi veya ağ cihazı değişikliği gibi normal nedenlerle de oluşabilir.
+
+6. HTTP 401 yanıtı neden tek başına saldırı göstergesi değildir?
+   HTTP 401, kimlik doğrulaması gerektiğini veya isteğin yetkilendirilmediğini belirtir. Normal bir kullanıcı hatasından da kaynaklanabilir.
+
+7. HTTPS içindeki HTTP istekleri neden normal yakalamada okunamaz?
+   HTTPS trafiği şifrelendiği için isteklerin içeriği normal paket yakalamasında açık şekilde görüntülenemez.
+
+8. Eşik değerinin düşürülmesi hangi riski artırır?
+   Normal trafiğin de alarm üretmesi ihtimalini, yani False Positive riskini artırır.
+
+9. SIEM, IDS ve SOC arasındaki fark nedir?
+   SIEM güvenlik kayıtlarını toplar ve analiz eder. IDS şüpheli etkinlikleri tespit eder. SOC ise güvenlik olaylarını izleyen ve müdahale eden ekiptir.
+
+10. Bir alarmı doğrulamak için hangi ek deliller gerekir?
+    Paket içeriği, zaman bilgisi, kaynak ve hedef IP adresleri, protokol bilgisi ve diğer sistem kayıtları incelenmelidir.

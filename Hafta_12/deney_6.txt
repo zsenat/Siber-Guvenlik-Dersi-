@@ -1,0 +1,13 @@
+
+Alan 	Öğrenci bulgusu 
+Olay zamanı 	08.12.2026 12:49:34.245219 (log kaydındaki zaman) 
+Kaynak / hedef IP 	Kaynak: 172.16.107.20 
+Hedef: 239.255.255.250 (SSDP multicast adresi) 
+Protokol ve OSI katmanı 	IPv4 — Ağ katmanı (Katman 3); UDP — Taşıma katmanı (Katman 4); SSDP M-SEARCH — Uygulama katmanı (Katman 7). Paket Ethernet II üzerinden taşınmıştır (Katman 2). 
+Alarm türü	HTTP_FLOOD_SUSPECT — HIGH önem seviyesi. low_alerts.log dosyasında 3 istek olarak kaydedilmiştir. 
+Wireshark paket numarası	428 (aynı istek grubundaki önceki paketler: 408 ve 411) 
+Gözlenen delil	Paket 428'de 172.16.107.20:64622 adresinden 239.255.255.250:1900 adresine UDP paketi gönderildiğini gördüm. Paket içeriğinde “M-SEARCH * HTTP/1.1”, “MAN: ssdp:discover” ve “ST: urn:dial-multiscreen-org:service:dial:1” alanları yer aldı. Aynı kaynak ve hedefe yönelik M-SEARCH paketleri 12:49:32.235322, 12:49:33.240997 ve 12:49:34.245219 zamanlarında, sırasıyla 408, 411 ve 428 numaralı paketlerde görüldü. 
+Alternatif normal açıklama	M-SEARCH, SSDP/UPnP cihaz keşfi amacıyla kullanılan bir arama mesajıdır. Multicast adresine (239.255.255.250:1900) gönderilmesi, yerel ağda medya veya akıllı cihaz keşfi gibi normal bir uygulama davranışıyla uyumludur. Mini SIEM'in HTTP benzeri metin içeriğini HTTP isteği olarak değerlendirmesi, bu trafiğin HTTP_FLOOD_SUSPECT alarmına dönüşmesine neden olmuş olabilir.
+Risk değerlendirmesi	
+Düşük-orta. Mini SIEM alarmı HIGH olarak işaretlemiş olsa da PCAP içeriği, kısa aralıklarla gönderilen SSDP M-SEARCH keşif mesajlarıyla uyumludur. Yalnızca bu üç istek, tek başına hizmet engelleme saldırısını doğrulamaz. Kaynak cihaz ve uygulama doğrulanmalıdır. 
+Önerilen müdahale 	172.16.107.20 adresini kullanan cihazı ve SSDP/UPnP kullanan uygulamayı doğrularım. Benzer isteklerin devam edip etmediğini, hedefin multicast adresi olup olmadığını ve başka güvenlik kayıtlarında destekleyici bulgu bulunup bulunmadığını incelerim. Beklenen cihaz keşfi olduğu doğrulanırsa olayı yanlış pozitif olarak değerlendiririm. Ek kanıt olmadan cihazı engellemem veya ağ ayarlarını değiştirmem. 
